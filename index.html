@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NATURETEA - Minuman Teh Segar & Sehat</title>
+    <meta name="description" content="NATURETEA - Teh alami segar tanpa pengawet. Harga mulai Rp 5.000. Gratis ongkir min. Rp 50.000. Pesan sekarang!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+     
+    </style>
+</head>
+<body>
+    <!-- LOADING SCREEN -->
+    <div id="loading-screen">
+        <div class="loader"></div>
+        <div class="loading-text">NATURETEA</div>
+    </div>
+
+    <!-- PARTICLES -->
+    <div id="particles-js"></div>
+
+    <!-- PROMO POPUP -->
+    <div class="promo-popup" id="promoPopup">
+        <button class="close-popup" onclick="closePromo()">×</button>
+        <h4>🎉 Promo Spesial!</h4>
+        <p>Beli 3 GRATIS 1 untuk semua varian!</p>
+        <a href="https://wa.me/6282311886513?text=Halo,%20saya%20mau%20ambil%20promo%20Beli%203%20Gratis%201" target="_blank">Ambil Promo</a>
+    </div>
+
+    <!-- NOTIFICATION TOAST -->
+    <div class="notification-toast" id="notifToast">
+        <img src="img/icetea.jpg" alt="customer">
+        <div class="notif-content">
+            <strong>Seseorang baru saja memesan!</strong>
+            <span>2 Original Tea • Jakarta Selatan</span>
+        </div>
+    </div>
+
+    <!-- FLOATING WHATSAPP -->
+    <a href="https://wa.me/6282311886513?text=Halo%20kak,%20saya%20mau%20order%20NatureTea" 
+       class="floating-wa" 
+       target="_blank">
+       💬
+    </a>
+
+    <!-- HEADER -->
+    <header id="header">
+        <a href="#home" class="logo">
+            <img src="img/logo-naturetea.jpeg" alt="NatureTea logo">
+            <span>NATURETEA</span>
+        </a>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">Tentang</a>
+            <a href="#produk">Produk</a>
+            <a href="#testimoni">Testimoni</a>
+            <a href="#faq">FAQ</a>
+            <a href="#kontak">Kontak</a>
+        </nav>
+        <div class="header-actions">
+            <button class="dark-mode-toggle" onclick="toggleDarkMode()" id="darkModeBtn">🌙</button>
+            <a class="btn-nav" 
+               href="https://wa.me/6282311886513?text=Halo,%20saya%20mau%20tanya%20tentang%20produk%20NATURETEA" 
+               target="_blank">
+               Hubungi Kami
+            </a>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#home" onclick="toggleMenu()">Home</a>
+        <a href="#about" onclick="toggleMenu()">Tentang Kami</a>
+        <a href="#produk" onclick="toggleMenu()">Produk</a>
+        <a href="#testimoni" onclick="toggleMenu()">Testimoni</a>
+        <a href="#faq" onclick="toggleMenu()">FAQ</a>
+        <a href="#kontak" onclick="toggleMenu()">Kontak</a>
+        <a href="https://wa.me/6282311886513" target="_blank">WhatsApp</a>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h1>Rasakan Kesegaran <span>Alami</span><br>Dalam Setiap Tegukan</h1>
+            <p>Teh alami segar dan sehat untuk semua usia. Sempurna untuk menemani aktivitas harian Anda. Harga mulai dari <strong>Rp 5.000</strong>.</p>
+            
+            <div class="hero-features">
+                <div class="feature-badge">100% Alami</div>
+                <div class="feature-badge">Tanpa Pengawet</div>
+                <div class="feature-badge">Eco-Friendly</div>
+            </div>
+
+            <a href="https://wa.me/6282311886513?text=Halo%20saya%20ingin%20memesan%20NATURETEA" 
+               class="btn-primary" 
+               target="_blank">
+               Pesan Sekarang
+            </a>
+        </div>
+        <div class="hero-img-container">
+            <img src="img/bg_tea.png" class="hero-img" alt="ice tea">
+        </div>
+    </section>
+
+    <!-- PROMO BANNER -->
+    <section class="promo-banner">
+        <h2 class="reveal-element">🎉 Promo Hari Ini!</h2>
+        <p class="reveal-element">Beli 3 GRATIS 1 untuk semua varian • Gratis Ongkir min. Rp 50.000</p>
+        <div class="countdown">
+            <div class="countdown-item">
+                <span class="number" id="hours">12</span>
+                <span class="label">Jam</span>
+            </div>
+            <div class="countdown-item">
+                <span class="number" id="minutes">30</span>
+                <span class="label">Menit</span>
+            </div>
+            <div class="countdown-item">
+                <span class="number" id="seconds">45</span>
+                <span class="label">Detik</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="about">
+        <h2 class="reveal-element">Tentang NATURETEA</h2>
+        <p class="reveal-element">NATURETEA dibuat dari bahan alami pilihan tanpa pengawet dan pewarna buatan. Menggunakan daun teh yang dipetik langsung dari perkebunan lokal Indonesia, kami menghadirkan minuman yang tidak hanya menyegarkan, tetapi juga mendukung gaya hidup sehat dan ramah lingkungan.</p>
+        
+        <div class="about-cards">
+            <div class="about-card reveal-element">
+                <div class="about-card-icon">🌿</div>
+                <h3>100% Bahan Alami</h3>
+                <p>Daun teh pilihan dari perkebunan lokal tanpa bahan kimia berbahaya</p>
+            </div>
+            <div class="about-card reveal-element">
+                <div class="about-card-icon">♻️</div>
+                <h3>Ramah Lingkungan</h3>
+                <p>Kemasan eco-friendly yang mendukung keberlanjutan lingkungan</p>
+            </div>
+            <div class="about-card reveal-element">
+                <div class="about-card-icon">❤️</div>
+                <h3>Sehat & Segar</h3>
+                <p>Rasa alami yang ringan, sempurna untuk gaya hidup aktif</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section class="why-choose">
+        <h2 class="reveal-element">Mengapa Memilih NATURETEA?</h2>
+        <div class="why-grid">
+            <div class="why-item reveal-element">
+                <span class="why-item-icon">🚚</span>
+                <h3>Pengiriman Cepat</h3>
+                <p>Dikirim hari ini, sampai hari ini</p>
+            </div>
+            <div class="why-item reveal-element">
+                <span class="why-item-icon">💰</span>
+                <h3>Harga Terjangkau</h3>
+                <p>Mulai dari Rp 5.000</p>
+            </div>
+            <div class="why-item reveal-element">
+                <span class="why-item-icon">✅</span>
+                <h3>Kualitas Terjamin</h3>
+                <p>Bahan alami tanpa pengawet</p>
+            </div>
+            <div class="why-item reveal-element">
+                <span class="why-item-icon">🎁</span>
+                <h3>Promo Menarik</h3>
+                <p>Sering ada diskon & promo</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats-section">
+        <div class="stat-item">
+            <span class="stat-number" data-target="5000">0</span>
+            <span class="stat-label">Pelanggan Puas</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="7">0</span>
+            <span class="stat-label">Varian Rasa</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="100">0</span>
+            <span class="stat-label">% Bahan Alami</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number" data-target="10">0</span>
+            <span class="stat-label">Kota Tersedia</span>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="produk" class="produk">
+        <h2 class="reveal-element">Varian Produk Kami</h2>
+        <p class="produk-subtitle reveal-element">Pilih rasa favorit Anda dari berbagai varian NATURETEA</p>
+
+        <div class="card-container">
+            <div class="card reveal-element">
+                <div class="card-img-container">
+                    <img src="img/icetea.jpg" alt="Original Tea">
+                    <div class="card-badge">Best Seller</div>
+                </div>
+                <div class="card-content">
+                    <h3>Original Tea</h3>
+                    <p>Kesederhanaan rasa teh alami yang menyegarkan</p>
+                    <div class="card-footer">
+                        <span class="harga">Rp 5.000</span>
+                        <a href="https://wa.me/6282311886513?text=Halo,%20saya%20mau%20pesan%20Original%20Tea" class="btn-order" target="_blank">Pesan →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card reveal-element">
+                <div class="card-img-container">
+                    <img src="img/honeytea.jpg" alt="Honey Lemon Tea">
+                </div>
+                <div class="card-content">
+                    <h3>Honey Lemon Tea</h3>
+                    <p>Kombinasi segar lemon dan manis madu alami</p>
+                    <div class="card-footer">
+                        <span class="harga">Rp 7.000</span>
+                        <a href="https://wa.me/6282311886513?text=Halo,%20saya%20mau%20pesan%20Honey%20Lemon%20Tea" class="btn-order" target="_blank">Pesan →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card reveal-element">
+                <div class="card-img-container">
+                    <img src="img/peachtea.jpg" alt="Peach Tea">
+                </div>
+                <div class="card-content">
+                    <h3>Peach Tea</h3>
+                    <p>Rasa buah persik yang manis dan menyegarkan</p>
+                    <div class="card-footer">
+                        <span class="harga">Rp 8.000</span>
+                        <a href="https://wa.me/6282311886513?text=Halo,%20saya%20mau%20pesan%20Peach%20Tea" class="btn-order" target="_blank">Pesan →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card reveal-element">
+                <div class="card-img-container">
+                    <img src="img/Brownsugarboba.jpg" alt="Brown Sugar Boba">
+                    <div class="card-badge">Popular</div>
+                </div>
+                <div class="card-content">
+                    <h3>Brown Sugar Boba</h3>
+                    <p>Perpaduan manis gula merah dan boba kenyal</p>
+                    <div class="card-footer">
+                        <span class="harga">Rp 10.000</span>
+                        <a href="https://wa.me/6282311886513?text=Halo,%20saya%20mau%20pesan%20Brown%20Sugar%20Boba" class="btn-order" target="_blank">Pesan →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card reveal-element">
+                <div class="card-img-container">
+                    <img src="img/lecytea.jpg" alt="Lychee Tea">
+                </div>
+                <div class="card-content">
+                    <h3>Lychee Tea</h3>
+                    <p>Manisnya buah leci yang eksotis dan menyegarkan</p>
+                    <div class="card-footer">
+                        <span class="harga">Rp 8.000</span>
+                        <a href="https://wa.me/6282311886513?text=Halo,%20saya%20mau%20pesan%20Lychee%20Tea" class="btn-order" target="_blank">Pesan →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card reveal-element">
+                <div class="card-img-container">
+                    <img src="img/thaiicedtea.jpg" alt="Thai Iced Tea">
+                </div>
+                <div class="card-content">
+                    <h3>Thai Iced Tea</h3>
+                    <p>Rasa teh Thailand yang manis dan creamy</p>
+                    <div class="card-footer">
+                        <span class="harga">Rp 9.000</span>
+                        <a href="https://wa.me/6282311886513?text=Halo,%20saya%20mau%20pesan%20Thai%20Iced%20Tea" class="btn-order" target="_blank">Pesan →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card reveal-element">
+                <div class="card-img-container">
+                    <img src="img/esgreentea.jpg" alt="Green Tea">
+                </div>
+                <div class="card-content">
+                    <h3>Green Tea</h3>
+                    <p>Rasa teh hijau alami yang menenangkan</p>
+                    <div class="card-footer">
+                        <span class="harga">Rp 6.000</span>
+                        <a href="https://wa.me/6282311886513?text=Halo,%20saya%20mau%20pesan%20Green%20Tea" class="btn-order" target="_blank">Pesan →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimoni" class="testimonials">
+        <h2 class="reveal-element">Apa Kata Mereka?</h2>
+        <div class="testimonial-slider">
+            <div class="testimonial-item active">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"NATURETEA Original Tea-nya enak banget! Rasanya natural, gak terlalu manis. Perfect buat yang suka rasa teh asli. Pasti order lagi!"</p>
+                <div class="testimonial-author">
+                    <img src="img/icetea.jpg" alt="Customer">
+                    <div class="testimonial-author-info">
+                        <strong>Sarah Putri</strong>
+                        <span>Mahasiswa UI</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-item">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Brown Sugar Boba-nya juara! Bobanya kenyal, gulanya pas manis. Harganya juga affordable banget. Recommended!"</p>
+                <div class="testimonial-author">
+                    <img src="img/Brownsugarboba.jpg" alt="Customer">
+                    <div class="testimonial-author-info">
+                        <strong>Rizki Ananda</strong>
+                        <span>Content Creator</span>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-item">
+                <div class="testimonial-stars">⭐⭐⭐⭐⭐</div>
+                <p class="testimonial-text">"Honey Lemon Tea-nya seger banget! Cocok buat teman kerja. Kemasannya juga eco-friendly. Love it!"</p>
+                <div class="testimonial-author">
+                    <img src="img/honeytea.jpg" alt="Customer">
+                    <div class="testimonial-author-info">
+                        <strong>Dinda Maharani</strong>
+                        <span>Karyawan Swasta</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial-nav">
+            <span class="testimonial-dot active" onclick="showTestimonial(0)"></span>
+            <span class="testimonial-dot" onclick="showTestimonial(1)"></span>
+            <span class="testimonial-dot" onclick="showTestimonial(2)"></span>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+        <h2 class="reveal-element">Pertanyaan Yang Sering Ditanyakan</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Berapa minimal order?
+                </div>
+                <div class="faq-answer">
+                    Minimal order adalah 1 cup. Namun untuk gratis ongkir, minimal pembelian Rp 50.000.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Berapa lama waktu pengiriman?
+                </div>
+                <div class="faq-answer">
+                    Untuk area Jakarta, pengiriman biasanya 1-2 jam. Untuk luar Jakarta, 1-2 hari tergantung jarak.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Apakah menggunakan bahan pengawet?
+                </div>
+                <div class="faq-answer">
+                    Tidak sama sekali! NATURETEA dibuat dari 100% bahan alami tanpa pengawet dan pewarna buatan.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Bagaimana cara memesan?
+                </div>
+                <div class="faq-answer">
+                    Anda bisa pesan langsung via WhatsApp di 0823-1188-6513 atau klik tombol "Pesan" di setiap produk.
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    Apakah ada promo?
+                </div>
+                <div class="faq-answer">
+                    Ya! Kami sering ada promo seperti Beli 3 Gratis 1, diskon hari tertentu, dan gratis ongkir. Follow Instagram kami untuk info promo terbaru!
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ORDER FORM -->
+    <section class="order-form">
+        <h2 class="reveal-element">Pesan Sekarang</h2>
+        <p class="reveal-element">Isi form di bawah atau langsung chat WhatsApp kami</p>
+        <div class="form-container reveal-element">
+            <form id="orderForm">
+                <div class="form-group">
+                    <label>Nama Lengkap</label>
+                    <input type="text" placeholder="Masukkan nama Anda" required>
+                </div>
+                <div class="form-group">
+                    <label>Nomor WhatsApp</label>
+                    <input type="tel" placeholder="08xx xxxx xxxx" required>
+                </div>
+                <div class="form-group">
+                    <label>Pilih Produk</label>
+                    <select required>
+                        <option value="">-- Pilih Varian --</option>
+                        <option>Original Tea - Rp 5.000</option>
+                        <option>Honey Lemon Tea - Rp 7.000</option>
+                        <option>Peach Tea - Rp 8.000</option>
+                        <option>Brown Sugar Boba - Rp 10.000</option>
+                        <option>Lychee Tea - Rp 8.000</option>
+                        <option>Thai Iced Tea - Rp 9.000</option>
+                        <option>Green Tea - Rp 6.000</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Jumlah</label>
+                    <input type="number" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Alamat Pengiriman</label>
+                    <textarea placeholder="Masukkan alamat lengkap" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Catatan (Opsional)</label>
+                    <textarea placeholder="Tambahkan catatan untuk pesanan Anda"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Kirim Pesanan via WhatsApp</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- INSTAGRAM FEED -->
+    <section class="instagram-feed">
+        <h2 class="reveal-element">Follow Instagram Kami</h2>
+        <p class="reveal-element">@naturetea_official</p>
+        <div class="instagram-grid">
+            <div class="instagram-item">
+                <img src="img/icetea.jpg" alt="Instagram post">
+                <div class="instagram-overlay">📷</div>
+            </div>
+            <div class="instagram-item">
+                <img src="img/honeytea.jpg" alt="Instagram post">
+                <div class="instagram-overlay">📷</div>
+            </div>
+            <div class="instagram-item">
+                <img src="img/peachtea.jpg" alt="Instagram post">
+                <div class="instagram-overlay">📷</div>
+            </div>
+            <div class="instagram-item">
+                <img src="img/Brownsugarboba.jpg" alt="Instagram post">
+                <div class="instagram-overlay">📷</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section">
+        <h2 class="reveal-element">Lokasi Kami</h2>
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d253840.65791146828!2d106.6894715!3d-6.229386799999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f3e945e34b9d%3A0x5371bf0fdad786a2!2sJakarta!5e0!3m2!1sen!2sid!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <!-- PAYMENT METHODS -->
+    <section class="payment-methods">
+        <h3>💳 Metode Pembayaran</h3>
+        <div class="payment-icons">
+            <div class="payment-icon">💵 Cash</div>
+            <div class="payment-icon">🏦 Transfer Bank</div>
+            <div class="payment-icon">📱 E-Wallet</div>
+            <div class="payment-icon">💳 QRIS</div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="kontak">
+        <div class="footer-content">
+            <div class="footer-section reveal-element">
+                <h3>NATURETEA</h3>
+                <p>Minuman teh alami yang menyegarkan untuk menemani aktivitas harian Anda. Sehat, segar, dan ramah lingkungan.</p>
+                <div class="social-links">
+                    <a href="https://instagram.com/naturetea_official" class="social-link" target="_blank" title="Instagram">📷</a>
+                    <a href="https://wa.me/6282311886513" class="social-link" target="_blank" title="WhatsApp">💬</a>
+                    <a href="#" class="social-link" target="_blank" title="Facebook">📘</a>
+                    <a href="#" class="social-link" target="_blank" title="TikTok">🎵</a>
+                </div>
+            </div>
+            <div class="footer-section reveal-element">
+                <h3>Kontak Kami</h3>
+                <p>📧 Email: info@naturetea.com</p>
+                <p>📱 WhatsApp: 0813-1130-6431</p>
+                <p>📍 Jakarta, Indonesia</p>
+            </div>
+            <div class="footer-section reveal-element">
+                <h3>Jam Operasional</h3>
+                <p>Senin - Jumat: 08.00 - 20.00</p>
+                <p>Sabtu - Minggu: 09.00 - 18.00</p>
+                <p>🚚 Gratis ongkir min. pembelian Rp 50.000</p>
+            </div>
+        </div>
+        <p class="copy">© 2025 NATURETEA - All Rights Reserved. Made with ❤️ in Indonesia</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
